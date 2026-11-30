@@ -8,7 +8,7 @@ Department of Materials Science and Engineering, University of Florida
 
 > **Project status:** Core analysis completed on a public 1,000-material hMOF sample (November 29, 2026). This project uses public simulation-derived data only. Gaussian Process Regression is proposed as a future extension, not a completed benchmark.
 
-**[Open the complete, presentation-ready Jupyter Notebook](./6843final_complete.ipynb)**
+**[Open the presentation-ready Jupyter Notebook](./6843final.ipynb)**
 
 ## 1. Overview and Research Questions
 
