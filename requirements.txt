@@ -1,7 +1,0 @@
-numpy
-pandas
-matplotlib
-scikit-learn
-mofdb_client==0.10.0
-ipykernel
-notebook
