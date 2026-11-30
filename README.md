@@ -73,18 +73,15 @@ After filtering, the completed analysis contains 1,000 unique MOFs and no repeat
 | Maximum | **6.2542** |
 
 ### 3.2 Distribution of Xe uptake
-<img width="726" height="456" alt="image" src="https://github.com/user-attachments/assets/925431eb-35ad-4406-838f-5462d80af4b1" />
-
-
-**Figure 1.** The Xe uptake distribution is **right-skewed**: many MOFs have relatively low uptake and a smaller number have higher uptake. High-uptake candidates are retained rather than removed as outliers without scientific justification.
+![Xe uptake distribution](./1.png)
 
 ### 3.3 Correlations and nonlinear trends
 
-![Xe uptake distribution](./EEL6843/1.png)
+![Correlation Heatmap](./2.png)
 
 **Figure 2.** Pearson correlation analysis shows modest negative associations between Xe uptake and `pld_A` (**r ≈ −0.39**) and `lcd_A` (**r ≈ −0.36**). `void_fraction` and `surface_area_m2g` are strongly correlated (**r ≈ 0.93**), illustrating descriptor collinearity. Correlation does not imply causation.
 
-![Pore diameter versus Xe uptake](./EEL6843/2.png)
+![Pore Diameter vs. Xe Uptake](./3.png)
 
 ## 4. Data Preprocessing
 
@@ -138,22 +135,22 @@ Train-only hyperparameter tuning with `GridSearchCV` or `RandomizedSearchCV` is 
 
 Both models predict Xe uptake with test R² values near 0.77. GB performs slightly better by RMSE and R², while RF has lower MAE and train-only CV MAE. These small differences do **not** establish a statistically significant ranking.
 
-![Predicted versus observed Xe uptake for held-out MOFs](./EEL6843/3.png)
+![Predicted vs. Actual](./4.png)
 
 **Figure 4.** Predicted versus actual uptake. The dashed diagonal denotes perfect prediction. Some high-uptake materials are underpredicted.
 
-![Model comparison by test RMSE](./EEL6843/4.png)
+![Model Comparison](./5.png)
 
 **Figure 5.** RMSE comparison on the held-out test set; lower is better.
 
 ### 7.2 Permutation feature importance
 
-![Gradient Boosting permutation feature importance](./EEL6843/5.png)
+![Feature Importance](./6.png)
 
 
-### 7.3 Residual analysis (expanded Notebook)
+### 7.3 Residual analysis
 
-![Model residuals](./EEL6843/6.png)
+![Residual Analysis](./7.png)
 
 ## 8. Discussion
 
