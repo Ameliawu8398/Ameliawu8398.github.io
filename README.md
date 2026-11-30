@@ -113,16 +113,53 @@ GB constructs decision trees sequentially to reduce errors from the existing ens
 
 The completed results below are for **RF and GB only**. The enhanced Notebook provides an **opt-in** GPR demonstration with feature scaling and a fixed Matern kernel; this was **not included in the reported benchmark**. Its uncertainty estimates would require additional assessment before being interpreted as calibrated confidence intervals.
 
-## 6. Validation and Hyperparameters
+## 6. Hyperparameter Tuning and Validation
 
-The two main models use documented **fixed baseline hyperparameters**, not a claimed grid-search optimum. A **3-fold `GroupKFold` cross-validation** was run on the *training portion only*. The held-out test set was kept separate from CV.
+### 6.1 Cross-Validation Strategy
 
-| Model | Training-set CV MAE mean ± SD (mmol/g) |
-|---|---:|
-| Random Forest | **0.4333 ± 0.0212** |
-| Gradient Boosting | **0.4687 ± 0.0174** |
+To evaluate model generalization and optimize hyperparameters, **3-fold GroupKFold cross-validation** was applied to the training dataset.
 
-Train-only hyperparameter tuning with `GridSearchCV` or `RandomizedSearchCV` is proposed as future work. Cross-validation by itself does not constitute hyperparameter optimization.
+The dataset was divided into **800 training MOFs and 200 held-out test MOFs**. Hyperparameter tuning was performed exclusively on the training set to avoid data leakage.
+
+The primary optimization metric was **Mean Absolute Error (MAE)**.
+
+### 6.2 Hyperparameter Optimization
+
+GridSearchCV was used to identify suitable hyperparameter combinations for Random Forest and Gradient Boosting.
+
+The following parameters were investigated:
+
+| Model | Hyperparameters | Search Values |
+|---|---|---|
+| Random Forest | `n_estimators` | 100, 200 |
+| Random Forest | `min_samples_leaf` | 1, 2, 4 |
+| Gradient Boosting | `n_estimators` | 120, 180 |
+| Gradient Boosting | `learning_rate` | 0.03, 0.05, 0.1 |
+
+The best parameters were selected based on the lowest cross-validation MAE within the tested parameter grid.
+
+### 6.3 Hyperparameter Tuning Results
+
+| Model | Baseline CV MAE | Tuned CV MAE | Improvement |
+|---|---:|---:|---:|
+| Random Forest | 0.4332 | 0.4332 | 0.0000 |
+| Gradient Boosting | 0.4683 | **0.4645** | **0.0038** |
+
+*All MAE values are reported in mmol/g.*
+
+![Hyperparameter Tuning Comparison](./8.png)
+
+Comparison of baseline and tuned model performance using cross-validation MAE. Lower values indicate better predictive performance.
+
+### 6.4 Discussion of Tuning Results
+
+Hyperparameter tuning resulted in only a modest improvement in model performance.
+
+For Random Forest, the cross-validation MAE remained approximately 0.4332 mmol/g, indicating that the baseline configuration already performed well within the tested search space. For Gradient Boosting, the cross-validation MAE decreased from 0.4683 to 0.4645 mmol/g. The best configuration used 120 estimators and a learning rate of 0.1.
+
+Overall, the results suggest that further improvements may require additional material descriptors, larger or more representative datasets, or alternative machine-learning approaches.
+
+The held-out test results reported in Section 7 correspond to the original baseline models. Hyperparameter tuning results are reported separately to distinguish cross-validation performance from test performance.
 
 ## 7. Results and Model Evaluation
 
