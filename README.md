@@ -73,20 +73,18 @@ After filtering, the completed analysis contains 1,000 unique MOFs and no repeat
 | Maximum | **6.2542** |
 
 ### 3.2 Distribution of Xe uptake
+<img width="726" height="456" alt="image" src="https://github.com/user-attachments/assets/925431eb-35ad-4406-838f-5462d80af4b1" />
 
-![Distribution of simulated Xe component uptake](./figures/01_xe_uptake_distribution.png)
 
 **Figure 1.** The Xe uptake distribution is **right-skewed**: many MOFs have relatively low uptake and a smaller number have higher uptake. High-uptake candidates are retained rather than removed as outliers without scientific justification.
 
 ### 3.3 Correlations and nonlinear trends
 
-![Correlation heatmap](./figures/02_correlation_heatmap.png)
+![Xe uptake distribution](./EEL6843/1.png)
 
 **Figure 2.** Pearson correlation analysis shows modest negative associations between Xe uptake and `pld_A` (**r ≈ −0.39**) and `lcd_A` (**r ≈ −0.36**). `void_fraction` and `surface_area_m2g` are strongly correlated (**r ≈ 0.93**), illustrating descriptor collinearity. Correlation does not imply causation.
 
-![Pore diameter versus Xe uptake](./figures/06_pore_size_vs_uptake.png)
-
-**Figure 3.** Additional feature–target scatterplots are produced by the expanded Notebook to inspect possible nonlinear trends and isolated high-uptake examples.
+![Pore diameter versus Xe uptake](./EEL6843/2.png)
 
 ## 4. Data Preprocessing
 
@@ -140,31 +138,28 @@ Train-only hyperparameter tuning with `GridSearchCV` or `RandomizedSearchCV` is 
 
 Both models predict Xe uptake with test R² values near 0.77. GB performs slightly better by RMSE and R², while RF has lower MAE and train-only CV MAE. These small differences do **not** establish a statistically significant ranking.
 
-![Predicted versus observed Xe uptake for held-out MOFs](./figures/03_predicted_vs_actual.png)
+![Predicted versus observed Xe uptake for held-out MOFs](./EEL6843/3.png)
 
 **Figure 4.** Predicted versus actual uptake. The dashed diagonal denotes perfect prediction. Some high-uptake materials are underpredicted.
 
-![Model comparison by test RMSE](./figures/04_model_comparison.png)
+![Model comparison by test RMSE](./EEL6843/4.png)
 
 **Figure 5.** RMSE comparison on the held-out test set; lower is better.
 
 ### 7.2 Permutation feature importance
 
-![Gradient Boosting permutation feature importance](./figures/05_feature_importance.png)
+![Gradient Boosting permutation feature importance](./EEL6843/5.png)
 
-**Figure 6.** Permutation importance for Gradient Boosting, expressed as the **increase in test MAE after shuffling each descriptor**. LCD, void fraction, and PLD are influential in this fitted model. Importances are neither percentages nor causal effects, and correlated inputs complicate attribution.
 
 ### 7.3 Residual analysis (expanded Notebook)
 
-![Model residuals](./figures/07_residuals.png)
-
-**Figure 7.** Residuals (predicted minus observed Xe uptake) on the held-out materials. Negative residuals correspond to underprediction. The updated Notebook also calculates MAE and mean bias for a high-uptake subgroup, with the cutoff defined using training data only. Report the subgroup numbers **after rerunning this new cell**, rather than inventing values here.
+![Model residuals](./EEL6843/6.png)
 
 ## 8. Discussion
 
-The results support a **proof of concept** for predicting simulated Xe uptake from simple structural descriptors. The modest negative linear relationships between uptake and pore diameter are compatible with pore-geometry relevance, yet nonlinearity, collinearity, and unobserved framework chemistry prevent a direct causal interpretation. Predictive dependence on LCD and void fraction is informative for describing the model, not a standalone mechanistic proof.
+The results support a proof of concept for predicting simulated Xe uptake from simple structural descriptors. The modest negative linear relationships between uptake and pore diameter are compatible with pore-geometry relevance, yet nonlinearity, collinearity, and unobserved framework chemistry prevent a direct causal interpretation. Predictive dependence on LCD and void fraction is informative for describing the model, not a standalone mechanistic proof.
 
-The principal limitation is that **high-uptake MOFs can be underestimated**, which could cause promising candidates to be missed in future screening. Model evaluation here is within a single 1,000-record hMOF subset, without independent experimental validation. Moreover, performance under other pressures, temperatures, mixtures, and materials families has **not** been established. Xe uptake is not the same outcome as Xe/Kr selectivity.
+The principal limitation is that **high-uptake MOFs can be underestimated**, which could cause promising candidates to be missed in future screening. Model evaluation here is within a single 1,000-record hMOF subset, without independent experimental validation. Moreover, performance under other pressures, temperatures, mixtures, and materials families has not been established. Xe uptake is not the same outcome as Xe/Kr selectivity.
 
 ## 9. Conclusions and Future Work
 
@@ -172,41 +167,7 @@ The principal limitation is that **high-uptake MOFs can be underestimated**, whi
 
 **Future work:** Expand public MOF coverage; assess dataset sampling bias; tune models using train-only grouped CV; evaluate optional GPR with uncertainty calibration; include chemistry-aware descriptors; test across materials families, temperatures, and pressures; and add Kr uptake and selectivity labels before making Xe/Kr separation claims.
 
-## 10. Reproducibility and Data Access
-
-**Complete code and narrative:** [6843final_complete.ipynb](./6843final_complete.ipynb). The notebook includes **short English speaking notes after each major section** so it can be presented directly, without a PowerPoint deck.
-
-**Reproduce the analysis:**
-
-```bash
-python -m pip install numpy pandas matplotlib scikit-learn 'mofdb_client==0.10.0' ipykernel notebook
-```
-
-Open the notebook in VS Code, select the installed Python environment, and run the cells in order. The first run queries MOFX-DB unless the existing `data/processed/hmof_xe_273K_1bar.csv` cache is present. The code saves result tables to `results/`, images to `figures/`, and a copy-ready summary to `RESULTS_FOR_README.md`.
-
-**Suggested repository organization:**
-
-```text
-README.md
-6843final_complete.ipynb
-figures/
-  01_xe_uptake_distribution.png
-  02_correlation_heatmap.png
-  03_predicted_vs_actual.png
-  04_model_comparison.png
-  05_feature_importance.png
-  06_pore_size_vs_uptake.png
-  07_residuals.png
-results/
-  model_metrics.csv
-  cv_metrics.csv
-  high_uptake_errors.csv
-  summary.json
-```
-
-**Previous computational presentation:** If the previously uploaded PDF remains in the repository root, it may be linked as [Preliminary computational presentation (PDF)](./Presentation.pdf). It illustrates a **separate** Ag-modified zeolite/MatterSim example and is **not** used as the training dataset or evidence for the results above.
-
-## 11. References and Literature Context
+## 10. References and Literature Context
 
 1. Bobbitt, N. S., et al. (2023). **MOFX-DB: An Online Database of Computational Adsorption Data for Nanoporous Materials.** *Journal of Chemical & Engineering Data*, 68(2), 483–498. https://doi.org/10.1021/acs.jced.2c00583  
    *Role:* Public data source and database documentation.
